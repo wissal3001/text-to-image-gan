@@ -1,0 +1,7 @@
+suite,ground_truth,random
+seen_1obj,1.0,0.002
+seen_2obj,1.0,0.004
+unseen_combo,1.0,0.006
+reordered_objects,1.0,0.0
+position_first,1.0,0.002
+ood_3obj,1.0,0.0
