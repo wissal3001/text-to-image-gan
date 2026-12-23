@@ -8,7 +8,7 @@ and compared it with the same GAN without attention and with a rule-based symbol
 
 | Folder | Author | Content |
 |---|---|---|
-| [`data_evaluation/`](data_evaluation) | Eva Zinkovskaya | Synthetic dataset (20k images + captions, 6 test sets), evaluator, test suites, results |
+| [`data_evaluation/`](data_evaluation) | Eva Zinkovskaia | Synthetic dataset (20k images + captions, 6 test sets), evaluator, test suites, results |
 | [`model_demo/`](model_demo) | Wissal Ramdani | Cross-attention cGAN, ablation without attention, training, Gradio demo, figures |
 
 ## Key results
