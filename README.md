@@ -1,4 +1,4 @@
-**Intro to AI — Assignment 2 · HUST · Wissal Ramdani & Eva Zinkovskaya**
+**Intro to AI — Assignment 2 · HUST · Wissal Ramdani & Eva Zinkovskaia**
 
 Type a short description such as `red circle top left and blue square bottom right` and the model draws a 64×64 image.
 We built and trained our own conditional GAN, added a cross-attention layer so each region of the image can use the right words,
