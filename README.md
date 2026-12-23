@@ -1,8 +1,6 @@
 **Intro to AI — Assignment 2 · HUST · Wissal Ramdani & Eva Zinkovskaia**
 
-Type a short description such as `red circle top left and blue square bottom right` and the model draws a 64×64 image.
-We built and trained our own conditional GAN, added a cross-attention layer so each region of the image can use the right words,
-and compared it with the same GAN without attention and with a rule-based symbolic baseline.
+Type a short description such as `yellow square bottom right` (a pair never seen in training) and the model draws a 64×64 image.
 
 ## Project structure
 
