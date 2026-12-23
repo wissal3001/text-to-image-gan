@@ -2,7 +2,7 @@
 
 Intro to AI — Assignment 2 · Wissal Ramdani & Eva Zinkovskaya
 
-Type a sentence such as `red circle top left and blue square bottom right` and the model draws a 64×64 image.
+Type a sentence such as `yellow square bottom right` and the model draws a 64×64 image.
 We built and trained our own conditional GAN, added a cross-attention layer, and compared it with
 the same GAN without attention and with a hand-written symbolic baseline.
 
