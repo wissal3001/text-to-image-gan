@@ -1,0 +1,29 @@
+test,system,image_acc,color_acc,shape_acc
+1 object,Real images,100.0,100.0,100.0
+1 object,Symbolic baseline,100.0,100.0,100.0
+1 object,cGAN + attention,100.0,100.0,100.0
+1 object,cGAN (no attention),100.0,100.0,100.0
+2 objects,Real images,100.0,100.0,100.0
+2 objects,Symbolic baseline,100.0,100.0,100.0
+2 objects,cGAN + attention,31.0,52.6,55.00000000000001
+2 objects,cGAN (no attention),30.2,50.0,55.50000000000001
+Unseen combinations,Real images,100.0,100.0,100.0
+Unseen combinations,Symbolic baseline,100.0,100.0,100.0
+Unseen combinations,cGAN + attention,56.8,66.26016260162602,67.75067750677508
+Unseen combinations,cGAN (no attention),26.8,48.78048780487805,61.78861788617886
+Reordered objects,Real images,100.0,100.0,100.0
+Reordered objects,Symbolic baseline,100.0,100.0,100.0
+Reordered objects,cGAN + attention,31.6,51.2,55.1
+Reordered objects,cGAN (no attention),31.8,54.50000000000001,56.2
+Position first,Real images,100.0,100.0,100.0
+Position first,Symbolic baseline,100.0,100.0,100.0
+Position first,cGAN + attention,68.2,68.57142857142857,70.61224489795919
+Position first,cGAN (no attention),67.60000000000001,68.57142857142857,70.8843537414966
+3 objects (never seen),Real images,100.0,100.0,100.0
+3 objects (never seen),Symbolic baseline,100.0,100.0,100.0
+3 objects (never seen),cGAN + attention,2.1999999999999997,30.2,35.199999999999996
+3 objects (never seen),cGAN (no attention),2.6,33.733333333333334,36.46666666666666
+Extra words (a ... in the ...),Real images,100.0,100.0,100.0
+Extra words (a ... in the ...),Symbolic baseline,0.0,0.0,0.0
+Extra words (a ... in the ...),cGAN + attention,96.2,100.0,96.2
+Extra words (a ... in the ...),cGAN (no attention),97.0,100.0,98.6
