@@ -32,13 +32,13 @@ That second case forces it to check the text, so the generator must follow the t
 Its score = realism + similarity between image features and sentence (projection discriminator).
 
 **Training.** The two networks play against each other (hinge loss): D learns to spot fakes, G learns to fool D.
-Adam, learning rate 0.0002, batch 64, 5 epochs per model on CPU.
-Curves: `runs/attn/loss_curves.png`. Progress: `runs/attn/samples_epoch01.png` → `samples_epoch05.png`.
+Adam, learning rate 0.0002, batch 64, 25 epochs per model on a Colab GPU.
+Curves: `runs/attn/loss_curves.png`. Progress: `runs/attn/samples_epoch01.png` → `samples_epoch25.png`.
 
 **Ablation.** The exact same GAN without the cross-attention block: the generator only sees the sentence vector.
 Same settings, same number of epochs. The difference = the contribution of attention.
 
-**Symbolic baseline (Eva).** A parser reads color, shape and position with fixed rules and draws them.
+**Symbolic baseline.** A parser reads color, shape and position with fixed rules and draws them.
 Perfect on the known format, but any unknown word breaks it.
 
 **Evaluator (Eva).** A separate CNN trained on real images (and rule-drawn images of every combination)
@@ -47,13 +47,16 @@ a judge: a generated image is correct if all 4 quadrants match the sentence.
 
 ## 3. What the results say
 
-- 1 object: everything works (96–100%).
-- Attention helps on **unseen combinations** (55% vs 44%) and on **extra words** (95% vs 84%):
-  attention lets each pixel use the right word directly.
-- **Binding** is the main weakness: with 2 objects only about 30% of images are fully right; the model often
-  paints both objects with one color. In `figures/attention_2.png`, the word "blue" covers both shapes.
+- 1 object, familiar pairs: everything works (100%).
+- Attention helps on **unseen combinations** (57% vs 27%; with one object 94% vs 48%). A likely reason:
+  each pixel can use the color word directly. On all other tests the two GANs are within 1 point.
+- **Binding** is the main weakness: with 2 objects only about 30% of images are fully right; the model mixes
+  up colors, shapes and places. In about a quarter of the images both objects are right but in the wrong places.
+  In `figures/attention_2.png`, the word "green" covers both shapes. Going from 5 to 25 epochs did not help, so
+  the limit is probably in the design: the discriminator sums its features over the whole image, so it gets
+  little information about which object is where (we did not test this).
 - 3 objects never appear in training → 2%: the model does not extrapolate to more objects.
-- Symbolic vs Deep Learning: rules are exact but rigid (0% with extra words); the network is flexible (95%)
+- Symbolic vs Deep Learning: rules are exact but rigid (0% with extra words); the network is flexible (96%)
   but less exact on complex scenes.
 
 ## 4. Slide plan (7 slides)
@@ -63,7 +66,7 @@ a judge: a generated image is correct if all 4 quadrants match the sentence.
 | 1 | Problem: text → image, our two questions (generalisation, does attention help?) | example from `figures/comparison.png` |
 | 2 | Dataset: vocabulary, examples, held-out combinations | 2–3 dataset images |
 | 3 | Method: architecture, cross-attention, discriminator with wrong-text negatives | `figures/architecture.png` |
-| 4 | Training: losses, quality over epochs | `runs/attn/loss_curves.png`, `samples_epoch01/05.png` |
+| 4 | Training: losses, quality over epochs | `runs/attn/loss_curves.png`, `samples_epoch01/05/25.png` |
 | 5 | Results: table + chart, attention vs no attention vs symbolic | `figures/results_chart.png`, `figures/comparison.png` |
 | 6 | Explaining the model: attention maps + failure case | `figures/attention_1.png`, `figures/attention_2.png` |
 | 7 | Role, contribution, limitations of Deep Learning + conclusion | — |

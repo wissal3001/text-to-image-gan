@@ -13,10 +13,10 @@ and compared it with the same GAN without attention and with a rule-based symbol
 
 ## Key results
 
-- With **one object**, the GAN produces correct images in 96–100% of cases.
-- **Cross-attention helps generalisation:** on color–shape combinations never seen in training, 55% of images are correct with attention vs 44% without.
-- **Deep learning is more flexible than rules:** with sentences containing unknown words ("a red circle in the top left"), the symbolic baseline fails (0%) while the GAN with attention stays at 95%.
-- **Main limitation:** with several objects, the model often binds a color to the wrong object, which the attention maps make visible.
+- With **one object** and familiar color–shape pairs, both GANs draw the correct image in 100% of the 500 tests.
+- **Cross-attention helps generalisation:** on color–shape combinations never seen in training, 57% of images are correct with attention vs 27% without. With a single object it is 94% vs 48%.
+- **Deep learning is more flexible than rules:** with sentences containing unknown words ("a red circle in the top left"), the symbolic baseline fails (0%) while both GANs stay above 96%.
+- **Main limitation:** with two objects only about 30% of images are fully correct, with or without attention. The model mixes up colors, shapes and places. Training 25 epochs instead of 5 did not fix this.
 
 Full tables and figures: `model_demo/figures/` and `data_evaluation/`.
 

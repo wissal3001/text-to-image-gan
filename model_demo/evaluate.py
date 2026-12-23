@@ -13,9 +13,23 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from evaluator import predict
+import importlib.util
+import os
+import sys
 from baseline import generate_symbolic
 from wissal_gan import generate, generate_no_attn
+
+# One judge for the whole project: the evaluator of ../data_evaluation (same numbers as run_tests.py)
+_JUDGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data_evaluation")
+sys.path.insert(0, _JUDGE)                                 # evaluator.py imports shapes_data.py from there
+_spec = importlib.util.spec_from_file_location("judge", os.path.join(_JUDGE, "evaluator.py"))
+judge = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(judge)
+_net = judge.load(os.path.join(_JUDGE, "evaluator.pt"))
+
+
+def predict(imgs):
+    return judge.predict(_net, imgs)
+
 
 SPLITS = {"test_seen_1obj": "1 object", "test_seen_2obj": "2 objects",
           "test_unseen_combo": "Unseen combinations", "test_reordered_objects": "Reordered objects",

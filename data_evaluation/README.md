@@ -32,8 +32,9 @@ Metrics: match accuracy (main), object / colour / shape accuracy, extra objects 
 ## Usage
 ```bash
 pip install -r requirements.txt
+export PYTHONPATH=../model_demo
 python run_tests.py --data data/shapes_dataset.npz --evaluator evaluator.pt
-# with the GAN (see ../model or wissal_gan.py):
+# with the GAN (wissal_gan.py is in ../model_demo):
 python run_tests.py --data data/shapes_dataset.npz --evaluator evaluator.pt \
   --gan full=wissal_gan:generate --gan no_attention=wissal_gan:generate_no_attn \
   --attn wissal_gan:attention_maps --out results/results_with_gan.csv
@@ -49,4 +50,16 @@ python run_tests.py --data data/shapes_dataset.npz --evaluator evaluator.pt \
 | position_first | 100.0 | 0.2 |
 | ood_3obj | 100.0 | 0.0 |
 
-GAN results will be added after the model is plugged in.
+## GAN results (match accuracy, %)
+25 epochs per model on a Colab GPU. Full tables: `results/results_with_gan*.csv`.
+
+| Suite | cGAN + cross-attention | cGAN without attention |
+|---|---|---|
+| seen_1obj | 100.0 | 100.0 |
+| seen_2obj | 31.0 | 30.2 |
+| unseen_combo | **56.8** | 26.8 |
+| reordered_objects | 31.6 | 31.8 |
+| position_first | 68.2 | 67.6 |
+| ood_3obj | 2.2 | 2.6 |
+
+Attention check, one object: 86% of the color word's attention and 41% of the shape word's attention fall in the object's quadrant (chance = 25%).

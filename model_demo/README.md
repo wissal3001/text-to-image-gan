@@ -8,21 +8,21 @@ the same GAN without attention and with a hand-written symbolic baseline.
 
 ## Results
 
-Share of images fully correct (every quadrant has the right color and shape), judged by an evaluator CNN:
+Share of images fully correct (every quadrant has the right color and shape), judged by the evaluator CNN of `../data_evaluation`:
 
 | Test | Symbolic baseline | cGAN + attention | cGAN (no attention) |
 |---|---|---|---|
-| 1 object | 100.0% | 96.2% | 100.0% |
-| 2 objects | 100.0% | 32.4% | 27.8% |
-| Unseen color–shape combinations | 100.0% | **54.6%** | 44.2% |
-| Reordered objects | 100.0% | 27.4% | 24.8% |
-| Position first ("bottom left red circle") | 100.0% | 60.8% | 63.4% |
-| 3 objects (never seen in training) | 100.0% | 1.8% | 2.4% |
-| Extra words ("a red circle in the top left") | **0.0%** | **95.4%** | 84.4% |
+| 1 object | 100.0% | 100.0% | 100.0% |
+| 2 objects | 100.0% | 31.0% | 30.2% |
+| Unseen combinations | 100.0% | 56.8% | 26.8% |
+| Reordered objects | 100.0% | 31.6% | 31.8% |
+| Position first | 100.0% | 68.2% | 67.6% |
+| 3 objects (never seen) | 100.0% | 2.2% | 2.6% |
+| Extra words (a ... in the ...) | 0.0% | 96.2% | 97.0% |
 
-- Attention helps most on unseen combinations (+10 points) and on extra words (+11 points).
+- Attention helps on unseen combinations: +30 points (57% vs 27%). On the other tests the two GANs are within 1 point of each other.
 - The symbolic baseline is perfect on the exact sentence format but fails on any word it does not know.
-- Main limitation: with several objects the GAN often binds a color to the wrong object (see `figures/attention_2.png`).
+- Main limitation: with two objects only about 30% of images are fully correct (see `figures/attention_2.png`).
 
 ![results](figures/results_chart.png)
 
@@ -31,9 +31,9 @@ Share of images fully correct (every quadrant has the right color and shape), ju
 | File | Owner | What it does |
 |---|---|---|
 | `shapes_dataset.npz`, `shapes_dataset_meta.json` | Eva | Synthetic dataset: 20k training images + captions, 6 test sets |
-| `baseline.py` | Eva | Symbolic baseline: rule-based parser + renderer |
-| `evaluator.py` | Eva | CNN judge: predicts color and shape in each quadrant |
-| `evaluate.py` | Eva | Runs all tests on all systems → `figures/results.*` |
+| `baseline.py` | Wissal | Symbolic baseline: rule-based parser + renderer |
+| `evaluator.py` | Wissal | First version of the CNN judge (no longer used for the results) |
+| `evaluate.py` | Wissal | Runs all tests on all systems with Eva's judge (`../data_evaluation/evaluator.pt`) → `figures/results.*` |
 | `models.py` | Wissal | Text encoder, generator with cross-attention, discriminator |
 | `train.py` | Wissal | GAN training (`--no_attn` = ablation, `--plan_b` = L1 decoder) |
 | `wissal_gan.py` | Wissal | `generate`, `generate_no_attn`, `attention_maps` |
@@ -53,7 +53,6 @@ python evaluate.py         # recompute the results table
 python make_figures.py     # recompute the figures
 python train.py            # retrain the GAN with attention (resumes if runs/attn/checkpoint.pt exists)
 python train.py --no_attn  # retrain the ablation
-python evaluator.py        # retrain the evaluator
 ```
 
-Trained 5 epochs per GAN on CPU (Adam 2e-4, batch 64, hinge loss). Training longer on a GPU should improve the 2-object results.
+Trained 25 epochs per GAN on a Colab GPU (Adam 2e-4, batch 64, hinge loss), one run per model. Compared with a first 5-epoch run, images are cleaner but the 2-object accuracy did not improve.
