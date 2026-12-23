@@ -1,0 +1,64 @@
+{
+  "vocab": [
+    "<pad>",
+    "<unk>",
+    "and",
+    "red",
+    "green",
+    "blue",
+    "yellow",
+    "circle",
+    "square",
+    "triangle",
+    "top",
+    "bottom",
+    "left",
+    "right"
+  ],
+  "max_len": 16,
+  "colors": [
+    "red",
+    "green",
+    "blue",
+    "yellow"
+  ],
+  "shapes": [
+    "circle",
+    "square",
+    "triangle"
+  ],
+  "quadrants": [
+    "top left",
+    "top right",
+    "bottom left",
+    "bottom right"
+  ],
+  "held_out": [
+    [
+      "blue",
+      "circle"
+    ],
+    [
+      "green",
+      "square"
+    ],
+    [
+      "red",
+      "triangle"
+    ],
+    [
+      "yellow",
+      "square"
+    ]
+  ],
+  "splits": {
+    "train": 20000,
+    "val": 1000,
+    "test_seen_1obj": 500,
+    "test_seen_2obj": 500,
+    "test_unseen_combo": 500,
+    "test_reordered_objects": 500,
+    "test_position_first": 500,
+    "test_ood_3obj": 500
+  }
+}
